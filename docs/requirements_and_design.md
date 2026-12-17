@@ -18,6 +18,8 @@ What moved ARR, which region and sales team owns it, and do the CRM, billing and
 
 ## 2. Requirements and Metric Definitions
 
+### 2.1 Requirements 
+
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | R1 | Show ARR, net new ARR, GRR, NRR, bookings and win rate for a selected month, region and segment | All KPIs follow the filters. A metric that cannot be calculated shows N/A |
@@ -201,7 +203,7 @@ All IDs below are fixed, so every planted issue can be tested.
 | D3 | Accounts | Inconsistent region names | `EAST`, `E`, extra spaces, and similar | Map to East, Central or West. An unmapped value stops the run |
 | D4 | Accounts | Region change, East to Central, with a new owner | `ACC-010`, `ACC-044`, `ACC-118`, all with ARR in June and July 2026 | New version |
 | D5 | Accounts | Segment change, SMB to Mid-Market | `ACC-073` | New version |
-| D6 | Accounts | Owner change only (same region) | `ACC-150` | New version |
+| D6 | Accounts | Owner change only (same region) | `ACC-105` | New version |
 | D7 | Accounts | Name change only | `ACC-090` | Overwrite. No new version |
 | D8 | Accounts | `last_modified_at` changed, nothing else did | `ACC-101` | No new version |
 | D9 | Users | Missing manager | `USR-024`, a West rep who owns accounts with ARR | Shown as "Unassigned" |
