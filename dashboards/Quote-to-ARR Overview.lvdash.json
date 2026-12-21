@@ -1,0 +1,1030 @@
+{
+  "datasets": [
+    {
+      "name": "arr_by_region",
+      "displayName": "ARR by Region",
+      "queryLines": [
+        "SELECT\n",
+        "  `region_at_time`,\n",
+        "  MEASURE(`total_arr`) AS total_arr,\n",
+        "  MEASURE(`net_new_arr`) AS net_new_arr\n",
+        "FROM\n",
+        "  quote_to_arr.gold.mv_arr_metrics\n",
+        "WHERE\n",
+        "  `month` = DATE_TRUNC('MONTH', :report_month)\n",
+        "  AND (\n",
+        "    :segment = 'All'\n",
+        "    OR `segment` = :segment\n",
+        "  )\n",
+        "GROUP BY\n",
+        "  ALL"
+      ],
+      "parameters": [
+        {
+          "displayName": "Report month",
+          "keyword": "report_month",
+          "dataType": "DATE",
+          "defaultSelection": {
+            "values": {
+              "dataType": "DATE",
+              "values": [
+                {
+                  "value": "2026-11-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "Segment",
+          "keyword": "segment",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "All"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "arr_kpis",
+      "displayName": "ARR KPIs",
+      "queryLines": [
+        "SELECT\n",
+        "  MEASURE(`total_opening_arr`) AS total_opening_arr,\n",
+        "  MEASURE(`total_new_arr`) AS total_new_arr,\n",
+        "  MEASURE(`total_expansion_arr`) AS total_expansion_arr,\n",
+        "  MEASURE(`total_contraction_arr`) AS total_contraction_arr,\n",
+        "  MEASURE(`total_churn_arr`) AS total_churn_arr,\n",
+        "  MEASURE(`total_arr`) AS total_arr,\n",
+        "  MEASURE(`net_new_arr`) AS net_new_arr,\n",
+        "  MEASURE(`grr`) AS grr,\n",
+        "  MEASURE(`nrr`) AS nrr\n",
+        "FROM\n",
+        "  quote_to_arr.gold.mv_arr_metrics\n",
+        "WHERE\n",
+        "  `month` = DATE_TRUNC('MONTH', :report_month)\n",
+        "  AND (\n",
+        "    :region = 'All'\n",
+        "    OR `region_at_time` = :region\n",
+        "  )\n",
+        "  AND (\n",
+        "    :segment = 'All'\n",
+        "    OR `segment` = :segment\n",
+        "  )\n",
+        "GROUP BY\n",
+        "  ALL"
+      ],
+      "parameters": [
+        {
+          "displayName": "Report month",
+          "keyword": "report_month",
+          "dataType": "DATE",
+          "defaultSelection": {
+            "values": {
+              "dataType": "DATE",
+              "values": [
+                {
+                  "value": "2026-11-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "Region",
+          "keyword": "region",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "All"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "Segment",
+          "keyword": "segment",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "All"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "arr_trend",
+      "displayName": "ARR Trend",
+      "queryLines": [
+        "SELECT\n",
+        "  `month`,\n",
+        "  MEASURE(`total_arr`) AS total_arr,\n",
+        "  MEASURE(`net_new_arr`) AS net_new_arr\n",
+        "FROM\n",
+        "  quote_to_arr.gold.mv_arr_metrics\n",
+        "WHERE\n",
+        "  `month` <= DATE_TRUNC('MONTH', :report_month)\n",
+        "  AND (\n",
+        "    :region = 'All'\n",
+        "    OR `region_at_time` = :region\n",
+        "  )\n",
+        "  AND (\n",
+        "    :segment = 'All'\n",
+        "    OR `segment` = :segment\n",
+        "  )\n",
+        "GROUP BY\n",
+        "  ALL\n",
+        "ORDER BY\n",
+        "  `month` ASC"
+      ],
+      "parameters": [
+        {
+          "displayName": "Report month",
+          "keyword": "report_month",
+          "dataType": "DATE",
+          "defaultSelection": {
+            "values": {
+              "dataType": "DATE",
+              "values": [
+                {
+                  "value": "2026-11-01T00:00:00.000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "Region",
+          "keyword": "region",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "All"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "Segment",
+          "keyword": "segment",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "All"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "4ee0a901",
+      "displayName": "ARR Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "month",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba326b127dbded8050ad4b6ef8_report_month",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "parameters": [
+                    {
+                      "name": "report_month",
+                      "keyword": "report_month"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba32981f9a81bcc594aaa20f44_report_month",
+                "query": {
+                  "datasetName": "arr_trend",
+                  "parameters": [
+                    {
+                      "name": "report_month",
+                      "keyword": "report_month"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba3242117898a1b149d6b1d54a_report_month",
+                "query": {
+                  "datasetName": "arr_by_region",
+                  "parameters": [
+                    {
+                      "name": "report_month",
+                      "keyword": "report_month"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 18px;color: #00D15F;\">Month</span></span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-date-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "report_month",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba326b127dbded8050ad4b6ef8_report_month"
+                  },
+                  {
+                    "parameterName": "report_month",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba32981f9a81bcc594aaa20f44_report_month"
+                  },
+                  {
+                    "parameterName": "report_month",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba3242117898a1b149d6b1d54a_report_month"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "region-time",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba326b127dbded8050ad4b6ef8_region",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "parameters": [
+                    {
+                      "name": "region",
+                      "keyword": "region"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba32981f9a81bcc594aaa20f44_region",
+                "query": {
+                  "datasetName": "arr_trend",
+                  "parameters": [
+                    {
+                      "name": "region",
+                      "keyword": "region"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 18px;color: #00D15F;\">Region (at the time)</span></span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "region",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba326b127dbded8050ad4b6ef8_region"
+                  },
+                  {
+                    "parameterName": "region",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba32981f9a81bcc594aaa20f44_region"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "segment",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba326b127dbded8050ad4b6ef8_segment",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "parameters": [
+                    {
+                      "name": "segment",
+                      "keyword": "segment"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba32981f9a81bcc594aaa20f44_segment",
+                "query": {
+                  "datasetName": "arr_trend",
+                  "parameters": [
+                    {
+                      "name": "segment",
+                      "keyword": "segment"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba3242117898a1b149d6b1d54a_segment",
+                "query": {
+                  "datasetName": "arr_by_region",
+                  "parameters": [
+                    {
+                      "name": "segment",
+                      "keyword": "segment"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "headerAlignment": "center",
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 18px;color: #00D15F;\">Segment</span></span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "segment",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba326b127dbded8050ad4b6ef8_segment"
+                  },
+                  {
+                    "parameterName": "segment",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba32981f9a81bcc594aaa20f44_segment"
+                  },
+                  {
+                    "parameterName": "segment",
+                    "queryName": "parameter_dashboards/01f1fcb973201c92889760b9b2705521/datasets/01f1fcba3242117898a1b149d6b1d54a_segment"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "arr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "fields": [
+                    {
+                      "name": "sum(total_arr)",
+                      "expression": "SUM(`total_arr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 24px;color: #00D15F;\">ARR</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_arr)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "net-new",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "fields": [
+                    {
+                      "name": "sum(net_new_arr)",
+                      "expression": "SUM(`net_new_arr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 24px;color: #00D15F;\">Net New ARR</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(net_new_arr)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "grr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "fields": [
+                    {
+                      "name": "sum(grr)",
+                      "expression": "SUM(`grr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 24px;color: #00D15F;\">GRR</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(grr)",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "nrr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_kpis",
+                  "fields": [
+                    {
+                      "name": "sum(nrr)",
+                      "expression": "SUM(`nrr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 24px;color: #00D15F;\">NRR</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(nrr)",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 4,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_trend",
+                  "fields": [
+                    {
+                      "name": "monthly(month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `month`)"
+                    },
+                    {
+                      "name": "sum(total_arr)",
+                      "expression": "SUM(`total_arr`)"
+                    },
+                    {
+                      "name": "ref1",
+                      "expression": "DATE_TRUNC(\"MONTH\", `month`)"
+                    },
+                    {
+                      "name": "ref2",
+                      "expression": "SUM(`total_arr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;font-weight: 700;color: #00D15F;\">ARR Trend</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "lineShape": "linear",
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  }
+                ],
+                "size": 0.6
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(month)",
+                  "axis": {
+                    "hideTitle": true,
+                    "labelAngle": 0
+                  },
+                  "format": {
+                    "type": "date",
+                    "date": "locale-short-month"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_arr)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    }
+                  },
+                  "axis": {
+                    "title": "ARR",
+                    "labelAngle": 0,
+                    "hideTitle": false
+                  },
+                  "scale": {
+                    "type": "quantitative",
+                    "reverse": false
+                  }
+                },
+                "label": {
+                  "show": false
+                },
+                "tooltip": {
+                  "content": {
+                    "value": "**{{ field:ref1 }}**\n\nSum of total\\_arr: **{{ field:ref2 }}**",
+                    "fields": [
+                      {
+                        "fieldName": "ref1",
+                        "queryName": "main_query",
+                        "format": {
+                          "type": "date",
+                          "date": "locale-short-month"
+                        }
+                      },
+                      {
+                        "fieldName": "ref2",
+                        "queryName": "main_query",
+                        "format": {
+                          "type": "number-currency",
+                          "currencyCode": "USD",
+                          "abbreviation": "compact",
+                          "decimalPlaces": {
+                            "type": "max",
+                            "places": 2
+                          },
+                          "significantFigures": {
+                            "type": "all"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "new-annual-recurring-revenue-by-month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_trend",
+                  "fields": [
+                    {
+                      "name": "sum(net_new_arr)",
+                      "expression": "SUM(`net_new_arr`)"
+                    },
+                    {
+                      "name": "monthly(month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `month`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 24px;color: #00D15F;\">Net new ARR by Month</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(month)",
+                  "axis": {
+                    "hideTitle": true,
+                    "labelAngle": 0
+                  },
+                  "format": {
+                    "type": "date",
+                    "date": "locale-short-month"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(net_new_arr)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    }
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sum(net_new_arr)",
+                  "legend": {
+                    "title": "Net new ARR",
+                    "position": "left"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "scheme",
+                      "scheme": "greenblue"
+                    },
+                    "reverse": true
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(net_new_arr)",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "arr-region-time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "arr_by_region",
+                  "fields": [
+                    {
+                      "name": "sum(total_arr)",
+                      "expression": "SUM(`total_arr`)"
+                    },
+                    {
+                      "name": "region_at_time",
+                      "expression": "`region_at_time`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;font-size: 24px;color: #00D15F;\">ARR by Region (at the time)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "region_at_time",
+                  "axis": {
+                    "title": "Region"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_arr)",
+                  "axis": {
+                    "title": "ARR"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sum(total_arr)",
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "scheme",
+                      "scheme": "greenblue"
+                    },
+                    "reverse": true
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(total_arr)"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "791fabae",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "verticalAlign": "center",
+              "style": {
+                "fontColor": {
+                  "dark": "#00D15F"
+                }
+              },
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "<span style=\"text-align:center;display:block\"><span style=\"font-weight:700;font-size:36px;line-height:1.5\">Quote-to-ARR Overview</span></span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
