@@ -517,6 +517,13 @@ def show_usage() -> None:
     middle.metric("Low-use reports", f"{low} of {len(reports)}", border=True)
     right.metric("Stale reports", f"{stale} of {len(reports)}", border=True)
 
+    # The status is calculated in SQL. Compare it with the tested Python rule.
+    expected_status = reports["views_90d"].map(metrics.usage_status)
+    different = reports[reports["usage_status"] != expected_status]
+    if not different.empty:
+        st.error("The usage status does not match the expected rule for: "
+                 + ", ".join(different["report_name"]))
+
     st.markdown("#### Report usage")
     st.caption("Status is measured on 2026-11-30 over the last 90 days. "
                "Reports that have never been opened do not appear.")

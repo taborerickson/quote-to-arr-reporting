@@ -47,6 +47,12 @@ def variance_status(variance) -> str:
         return "Fail"
     return "Pass" if round(abs(variance), 2) <= VARIANCE_TOLERANCE else "Fail"
 
+def usage_status(views) -> str:
+    """Report status from views in the last 90 days: 0 Stale, 1 to 9 Low, 10 or more Active."""
+    if views == 0:
+        return "Stale"
+    return "Low" if views < 10 else "Active"
+
 def bridge_balances(opening, new, expansion, contraction, churn, closing) -> bool:
     """Check that opening ARR plus the movements equals closing ARR."""
     expected = closing_arr(opening, new, expansion, contraction, churn)
