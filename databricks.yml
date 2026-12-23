@@ -1,0 +1,11 @@
+# Defines the pipeline job as code.
+bundle:
+  name: quote-to-arr-reporting
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true

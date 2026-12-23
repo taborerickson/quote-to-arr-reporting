@@ -1,0 +1,55 @@
+# Rebuilds Bronze, Silver and Gold, then the metric view, in order.
+# A task runs only if the task before it succeeds.
+# The source file generator is not included, because it stands in for outside systems.
+resources:
+  jobs:
+    quote_to_arr_pipeline:
+      name: quote-to-arr-pipeline
+      description: Rebuilds the quote-to-ARR tables and metric view from the source files. All data is synthetic.
+      max_concurrent_runs: 1
+
+      # Monthly, on the first day at 06:00 UTC. Paused, so runs are started by hand.
+      schedule:
+        quartz_cron_expression: "0 0 6 1 * ?"
+        timezone_id: UTC
+        pause_status: PAUSED
+
+      # Automatic retries are off. A failed data check would fail again on the same data.
+      tasks:
+        - task_key: load_bronze
+          disable_auto_optimization: true
+          max_retries: 0
+          notebook_task:
+            notebook_path: ../pipeline/02_load_bronze.ipynb
+
+        - task_key: build_silver
+          depends_on:
+            - task_key: load_bronze
+          disable_auto_optimization: true
+          max_retries: 0
+          notebook_task:
+            notebook_path: ../pipeline/03_build_silver.ipynb
+
+        - task_key: build_dimensions
+          depends_on:
+            - task_key: build_silver
+          disable_auto_optimization: true
+          max_retries: 0
+          notebook_task:
+            notebook_path: ../pipeline/04_build_dimensions.ipynb
+
+        - task_key: build_facts
+          depends_on:
+            - task_key: build_dimensions
+          disable_auto_optimization: true
+          max_retries: 0
+          notebook_task:
+            notebook_path: ../pipeline/05_build_facts.ipynb
+
+        - task_key: create_metric_view
+          depends_on:
+            - task_key: build_facts
+          disable_auto_optimization: true
+          max_retries: 0
+          notebook_task:
+            notebook_path: ../pipeline/06_create_metric_view.ipynb
